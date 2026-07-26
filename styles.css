@@ -189,7 +189,24 @@ a {
   text-transform: uppercase;
 }
 
-.edition span:last-child {
+.edition a {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  pointer-events: auto;
+  transition: color 240ms ease, text-shadow 240ms ease;
+}
+
+.edition a:hover,
+.edition a:focus-visible {
+  color: var(--gold-bright);
+  outline: none;
+  text-shadow: 0 0 1.2rem rgb(241 213 139 / 0.35);
+}
+
+.edition__seal {
   display: grid;
   width: 2rem;
   height: 2rem;
@@ -396,12 +413,19 @@ body[data-cursor="on"][data-cursor-active="true"] .cursor--halo {
     font-size: clamp(2.25rem, 13vw, 4.1rem);
   }
 
-  .edition span:first-child {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
+  .edition {
+    gap: 0.55rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+  }
+
+  .edition a {
+    gap: 0.3rem;
+  }
+
+  .edition__seal {
+    width: 1.85rem;
+    height: 1.85rem;
   }
 
   .dashboard {
@@ -439,7 +463,7 @@ body[data-cursor="on"][data-cursor-active="true"] .cursor--halo {
 @media (forced-colors: active) {
   .dashboard,
   .dashboard__empty,
-  .edition span:last-child {
+  .edition__seal {
     border: 1px solid CanvasText;
   }
 }

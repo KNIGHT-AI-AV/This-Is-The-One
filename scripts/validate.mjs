@@ -9,12 +9,21 @@ const requiredFiles = [
   "assets/roman-clay-emerald.png",
   "README.md",
   "CONTRIBUTING.md",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "GEMINI.md",
   "GOVERNANCE.md",
+  "LEGAL.md",
+  "NOTICE.md",
   "SECURITY.md",
   "PRIVACY.md",
   "CODE_OF_CONDUCT.md",
+  ".github/copilot-instructions.md",
   "docs/POSTING-KIT.md",
+  "docs/MAINTAINER-RUNBOOK.md",
   "assets/dashboard-preview.png",
+  "robots.txt",
+  "sitemap.xml",
   "LICENSE",
 ];
 
@@ -40,9 +49,12 @@ const requiredHtml = [
   ['lang="en"', "HTML language"],
   ['name="viewport"', "responsive viewport"],
   ['Content-Security-Policy', "content security policy"],
+  ['rel="canonical"', "canonical page URL"],
+  ['property="og:image"', "social preview image"],
   ['class="skip-link"', "keyboard skip link"],
   ['<h1 class="visually-hidden">', "page heading"],
   ['aria-label="An intentionally empty dashboard"', "dashboard accessible name"],
+  ['aria-label="Project links"', "project navigation"],
 ];
 
 for (const [needle, label] of requiredHtml) {
@@ -63,7 +75,16 @@ await Promise.all(
   }),
 );
 
-if (/https?:\/\//.test(html)) failures.push("Runtime HTML must not load third-party resources");
+const externalRuntimeResources = [
+  ...html.matchAll(/<(?:script|img)\b[^>]*\bsrc=["']https?:\/\//gi),
+  ...html.matchAll(
+    /<link\b(?=[^>]*\brel=["'](?:stylesheet|preload|icon)["'])[^>]*\bhref=["']https?:\/\//gi,
+  ),
+];
+
+if (externalRuntimeResources.length > 0) {
+  failures.push("Runtime HTML must not load third-party resources");
+}
 if (!css.includes("@media (prefers-reduced-motion: reduce)")) {
   failures.push("Missing reduced-motion treatment");
 }

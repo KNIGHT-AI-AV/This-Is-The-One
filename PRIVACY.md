@@ -13,6 +13,10 @@ It has:
 
 GitHub and GitHub Pages operate the repository and hosting surface under their own terms and logs.
 
+Connected agents do not receive project secrets or special access. They operate under the account and local
+permissions of the human who runs them. Prompts, logs, issue comments, commits, pull requests, and uploaded artifacts
+may become public, so contributors must not send private information to an agent for this project.
+
 ## Contribution boundary
 
 Do not put personal information, customer data, private screenshots, credentials, or secret values in issues, pull

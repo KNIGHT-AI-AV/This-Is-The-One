@@ -9,6 +9,7 @@ body:
       value: |
         There is no fixed roadmap. Explain the smallest version that would make the idea real enough to react to.
         Do not include secrets, private screenshots, personal records, or live customer data.
+        If an agent will help build it, read AGENTS.md first. The human operating the agent remains responsible.
 
   - type: textarea
     id: spark
