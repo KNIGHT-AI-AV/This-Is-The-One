@@ -22,6 +22,7 @@ The repository currently contains only the visual foundation:
 - original AI-generated Roman-clay material art;
 - a scroll-driven red-to-emerald fade;
 - a gold custom cursor for fine pointers;
+- a five-second hold-to-enter GitHub invitation with instant cancellation;
 - restrained motion with reduced-motion support; and
 - no analytics, cookies, accounts, backend, or runtime third-party requests.
 

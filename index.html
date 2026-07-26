@@ -48,11 +48,27 @@
         <span>The One</span>
       </a>
       <nav class="edition" aria-label="Project links">
-        <a href="https://github.com/KNIGHT-AI-AV/This-Is-The-One">
-          <span class="edition__label">Build here</span>
-          <span aria-hidden="true">↗</span>
+        <a
+          class="invitation"
+          href="https://github.com/KNIGHT-AI-AV/This-Is-The-One"
+          data-invitation
+          aria-label="Build here on GitHub. Click now, or hold the pointer here for five seconds."
+        >
+          <span class="invitation__surface">
+            <span class="invitation__copy">
+              <span class="invitation__label">Build here</span>
+              <span class="invitation__hint">Hold 5 sec &middot; or click</span>
+            </span>
+            <span class="invitation__orb" aria-hidden="true">
+              <svg class="invitation__dial" viewBox="0 0 64 64">
+                <circle class="invitation__track" cx="32" cy="32" r="29" pathLength="100"></circle>
+                <circle class="invitation__progress" cx="32" cy="32" r="29" pathLength="100"></circle>
+              </svg>
+              <span class="invitation__rays"></span>
+              <span class="invitation__arrow">&nearr;</span>
+            </span>
+          </span>
         </a>
-        <span class="edition__seal" aria-hidden="true">I</span>
       </nav>
     </header>
 
@@ -74,6 +90,7 @@
 
     <div class="cursor cursor--halo" aria-hidden="true"></div>
     <div class="cursor cursor--point" aria-hidden="true"></div>
+    <div class="invitation-bloom" aria-hidden="true"></div>
 
     <noscript>
       <p class="no-script">

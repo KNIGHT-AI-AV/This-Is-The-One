@@ -55,6 +55,8 @@ const requiredHtml = [
   ['<h1 class="visually-hidden">', "page heading"],
   ['aria-label="An intentionally empty dashboard"', "dashboard accessible name"],
   ['aria-label="Project links"', "project navigation"],
+  ["data-invitation", "repository invitation"],
+  ['class="invitation-bloom"', "invitation bloom"],
 ];
 
 for (const [needle, label] of requiredHtml) {
@@ -90,6 +92,15 @@ if (!css.includes("@media (prefers-reduced-motion: reduce)")) {
 }
 if (!javascript.includes('matchMedia("(pointer: fine)")')) {
   failures.push("Custom cursor must be limited to fine pointers");
+}
+if (!javascript.includes("HOLD_DURATION_MS = 5000")) {
+  failures.push("Repository invitation must use the five-second hold");
+}
+if (!javascript.includes('addEventListener("pointerleave", resetInvitation)')) {
+  failures.push("Repository invitation must cancel when the pointer leaves");
+}
+if (!javascript.includes("EXIT_RADIUS_PADDING_PX = 20")) {
+  failures.push("Repository invitation must keep an explicit cancellation radius");
 }
 
 if (failures.length > 0) {
