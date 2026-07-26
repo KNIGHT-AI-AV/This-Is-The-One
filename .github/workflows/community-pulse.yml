@@ -1,0 +1,152 @@
+name: Daily community pulse
+
+on:
+  schedule:
+    - cron: "0 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: daily-community-pulse
+  cancel-in-progress: false
+
+jobs:
+  pulse:
+    name: Refresh the living digest
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Rank public activity and update the pulse
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const pulseLabel = "community-pulse";
+            const ideaLabel = "idea";
+            const today = new Date().toISOString().slice(0, 10);
+
+            const safe = (value) => String(value)
+              .replace(/[\r\n]+/g, " ")
+              .replace(/[[\]]/g, "");
+
+            const score = (item) =>
+              (item.reactions?.total_count ?? 0) * 3 + (item.comments ?? 0);
+
+            const allIssues = await github.paginate(github.rest.issues.listForRepo, {
+              owner,
+              repo,
+              state: "open",
+              per_page: 100,
+            });
+
+            const ideas = allIssues
+              .filter((item) => !item.pull_request)
+              .filter((item) => !item.labels.some((label) => label.name === pulseLabel))
+              .sort((left, right) => score(right) - score(left) || right.updated_at.localeCompare(left.updated_at))
+              .slice(0, 8);
+
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              owner,
+              repo,
+              state: "open",
+              sort: "updated",
+              direction: "desc",
+              per_page: 100,
+            });
+
+            const ideaLines = ideas.length
+              ? ideas.map((item, index) =>
+                  `${index + 1}. [#${item.number} · ${safe(item.title)}](${item.html_url}) — ` +
+                  `@${item.user.login}, ${item.reactions?.total_count ?? 0} reactions, ${item.comments} comments`
+                )
+              : [`No open ideas yet. [Start one](https://github.com/${owner}/${repo}/issues/new?template=idea.yml).`];
+
+            const pullLines = pulls.length
+              ? pulls.slice(0, 8).map((pull) =>
+                  `- [#${pull.number} · ${safe(pull.title)}](${pull.html_url}) — ` +
+                  `@${pull.user.login}, updated ${pull.updated_at.slice(0, 10)}`
+                )
+              : ["No open pull requests yet."];
+
+            const body = [
+              "# Community pulse",
+              "",
+              `Last refreshed: **${today}**`,
+              "",
+              "This is a living daily view of what the community is proposing and building.",
+              "Reactions and discussion help maintainers notice momentum; they do not auto-merge code or create access.",
+              "",
+              "## Ideas with the strongest current signal",
+              "",
+              ...ideaLines,
+              "",
+              "## Pull requests moving now",
+              "",
+              ...pullLines,
+              "",
+              "## Move something forward",
+              "",
+              "- React to an idea you want to see built.",
+              "- Leave a concrete review on a pull request.",
+              "- Pick an issue labeled `ready-to-build`.",
+              "- Propose the smallest version of your own strange idea.",
+              "",
+              "_Generated from public GitHub activity by a scheduled workflow on the protected default branch._",
+            ].join("\n");
+
+            try {
+              await github.rest.issues.getLabel({ owner, repo, name: pulseLabel });
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              await github.rest.issues.createLabel({
+                owner,
+                repo,
+                name: pulseLabel,
+                color: "B98A3B",
+                description: "Living daily digest of community ideas and pull requests",
+              });
+            }
+
+            try {
+              await github.rest.issues.getLabel({ owner, repo, name: ideaLabel });
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              await github.rest.issues.createLabel({
+                owner,
+                repo,
+                name: ideaLabel,
+                color: "126044",
+                description: "A direction anyone can discuss or prototype",
+              });
+            }
+
+            const existing = await github.rest.issues.listForRepo({
+              owner,
+              repo,
+              state: "open",
+              labels: pulseLabel,
+              per_page: 10,
+            });
+
+            if (existing.data.length > 0) {
+              await github.rest.issues.update({
+                owner,
+                repo,
+                issue_number: existing.data[0].number,
+                title: `Community pulse · updated ${today}`,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner,
+                repo,
+                title: `Community pulse · updated ${today}`,
+                body,
+                labels: [pulseLabel],
+              });
+            }

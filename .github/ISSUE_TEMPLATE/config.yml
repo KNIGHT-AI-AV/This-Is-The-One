@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Open-ended conversation
+    url: https://github.com/KNIGHT-AI-AV/This-Is-The-One/discussions
+    about: Use Discussions when you want to talk before turning a thought into an issue.
+  - name: Private security report
+    url: https://github.com/KNIGHT-AI-AV/This-Is-The-One/security/advisories/new
+    about: Report vulnerabilities and sensitive leaks privately.

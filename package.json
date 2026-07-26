@@ -1,0 +1,14 @@
+{
+  "name": "this-is-the-one",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A beautiful blank dashboard for a public build-whatever-comes-next experiment.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node scripts/validate.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

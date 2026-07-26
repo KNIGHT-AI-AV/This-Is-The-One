@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="This Is The One — a beautiful blank dashboard for a public experiment in building whatever comes next."
+    />
+    <meta name="theme-color" content="#3a0710" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>This Is The One</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/roman-clay-oxblood.png" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#blank-canvas">Skip to the blank canvas</a>
+
+    <div class="material-stage" aria-hidden="true">
+      <div class="material material--oxblood"></div>
+      <div class="material material--emerald"></div>
+      <div class="brush-bridge"></div>
+      <div class="material-glaze"></div>
+      <div class="material-grain"></div>
+    </div>
+
+    <header class="masthead">
+      <a class="wordmark" href="#blank-canvas" aria-label="This Is The One, return to top">
+        <span>This Is</span>
+        <span>The One</span>
+      </a>
+      <p class="edition"><span>Blank slate</span><span aria-hidden="true">I</span></p>
+    </header>
+
+    <main id="blank-canvas" class="scroll-canvas">
+      <h1 class="visually-hidden">A blank community dashboard</h1>
+      <section class="dashboard" aria-label="An intentionally empty dashboard">
+        <div class="dashboard__corner dashboard__corner--nw" aria-hidden="true"></div>
+        <div class="dashboard__corner dashboard__corner--ne" aria-hidden="true"></div>
+        <div class="dashboard__corner dashboard__corner--sw" aria-hidden="true"></div>
+        <div class="dashboard__corner dashboard__corner--se" aria-hidden="true"></div>
+        <div class="dashboard__empty" aria-hidden="true"></div>
+      </section>
+
+      <p class="scroll-cue" aria-hidden="true">
+        <span>Scroll into the unknown</span>
+        <span class="scroll-cue__line"></span>
+      </p>
+    </main>
+
+    <div class="cursor cursor--halo" aria-hidden="true"></div>
+    <div class="cursor cursor--point" aria-hidden="true"></div>
+
+    <noscript>
+      <p class="no-script">
+        The canvas is still blank. Turn on JavaScript to see the material change as you scroll.
+      </p>
+    </noscript>
+  </body>
+</html>
