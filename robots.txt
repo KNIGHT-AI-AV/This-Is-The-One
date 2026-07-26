@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://knight-ai-av.github.io/This-Is-The-One/sitemap.xml

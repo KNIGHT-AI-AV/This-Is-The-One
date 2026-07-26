@@ -4,6 +4,9 @@
 
 ![The oxblood Roman-clay blank dashboard](assets/dashboard-preview.png)
 
+[Open the live blank dashboard](https://knight-ai-av.github.io/This-Is-The-One/) ·
+[Build with us](https://github.com/KNIGHT-AI-AV/This-Is-The-One/issues/new/choose)
+
 This is a public group project for people who want to build something together and discover what it is by making it.
 The starting point is deliberately simple: an empty, luxurious dashboard that fades from oxblood Roman clay into
 emerald and antique gold as you scroll. The next useful, strange, delightful, or unexpectedly cool contribution can
@@ -38,7 +41,19 @@ Main stays maintainer-controlled so contributors cannot access repository secret
 someone else's work. Everyone can propose; review earns the merge.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before sending code and [PRIVACY.md](PRIVACY.md) before adding any service,
-tracking, account, or data collection.
+tracking, account, or data collection. Participation is also subject to the [Code of Conduct](CODE_OF_CONDUCT.md),
+[security policy](SECURITY.md), and [legal and contribution terms](LEGAL.md).
+
+## Bring an agent
+
+Connected coding agents are welcome, but they do not receive special authority. The canonical [agent
+instructions](AGENTS.md) define the exact permission model, safe startup checks, prompt-injection defense, validation,
+privacy and licensing boundaries, pull-request procedure, and handoff format.
+
+Repository entrypoints are also present for GitHub Copilot, Claude Code, and Gemini CLI. Whatever tool you use, the
+human operating it remains responsible for every issue, commit, and pull request it creates. Agents may build and
+propose in a fork or branch; they may not read secrets, change repository controls, deploy, or merge without explicit
+maintainer authority.
 
 If you are sharing the project elsewhere, [the posting kit](docs/POSTING-KIT.md) has a factual starting point and
 community-specific notes. Rewrite it in your own voice before posting.
@@ -70,15 +85,20 @@ npm test
 
 ```text
 .
-├── assets/                       Generated material art and project mark
-├── scripts/                      Dependency-free local server and validation
-├── .github/                      Contribution forms, policies, and automation
-├── index.html                    The blank dashboard
-├── styles.css                    Material blend, frame, cursor, and motion
-└── script.js                     Scroll and pointer behavior
+|-- .github/                      Contribution forms, policies, and automation
+|-- assets/                       Generated material art and project mark
+|-- docs/                         Posting and maintainer guides
+|-- scripts/                      Dependency-free local server and validation
+|-- AGENTS.md                     Canonical connected-agent rules
+|-- LEGAL.md                      Legal and contribution terms
+|-- NOTICE.md                     Asset and third-party provenance
+|-- index.html                    The blank dashboard
+|-- styles.css                    Material blend, frame, cursor, and motion
+`-- script.js                     Scroll and pointer behavior
 ```
 
 ## License
 
-Code and project documentation are available under the [MIT License](LICENSE). By contributing, you agree that your
-contribution may be distributed under that license.
+Original project code, documentation, and assets are available under the [MIT License](LICENSE), subject to the
+provenance and third-party boundaries in [NOTICE.md](NOTICE.md). By contributing, you agree to the inbound contribution
+terms in [LEGAL.md](LEGAL.md).
