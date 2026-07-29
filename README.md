@@ -18,13 +18,13 @@ become the next part of the project.
 
 The repository currently contains only the visual foundation:
 
-- an intentionally empty responsive dashboard;
-- original AI-generated Roman-clay material art;
-- a scroll-driven red-to-emerald fade;
-- a gold custom cursor for fine pointers;
-- a five-second hold-to-enter GitHub invitation with instant cancellation;
-- restrained motion with reduced-motion support; and
-- no analytics, cookies, accounts, backend, or runtime third-party requests.
+- An intentionally empty responsive dashboard;
+- Original AI-generated Roman-clay material art;
+- A scroll-driven red-to-emerald fade;
+- A gold custom cursor for fine pointers;
+- A five-second hold-to-enter GitHub invitation with instant cancellation;
+- Restrained motion with reduced-motion support; and
+- No analytics, cookies, accounts, backend, or runtime third-party requests.
 
 There are no widgets yet. That is the point.
 
